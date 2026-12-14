@@ -1,7 +1,0 @@
-cluster_col,target_col,ari,nmi,mapped_accuracy,mapped_macro_precision,mapped_macro_recall,mapped_macro_f1
-cluster_k4,stress,0.0006,0.0018,0.362,0.2413,0.3562,0.2877
-cluster_k4,valence,-0.0007,0.0005,0.3505,0.2328,0.343,0.2643
-cluster_k4,arousal,0.0006,0.0017,0.361,0.362,0.3614,0.3585
-cluster_k2,stress,0.0004,0.0011,0.3495,0.1165,0.3333,0.1727
-cluster_k2,valence,0.0,0.0006,0.3475,0.2327,0.3445,0.2713
-cluster_k2,arousal,0.0014,0.0021,0.3525,0.2368,0.3573,0.2786
