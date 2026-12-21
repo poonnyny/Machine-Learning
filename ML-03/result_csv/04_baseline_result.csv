@@ -1,0 +1,2 @@
+model,depth,n_leaves,train_accuracy,train_f1,test_accuracy,test_f1
+baseline,35,570,1.0,1.0,0.35,0.3498
