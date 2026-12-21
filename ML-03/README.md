@@ -1,37 +1,24 @@
-# ML-03-Classification (การจำแนกสัญญาณคลื่นไฟฟ้าสมอง EEG)
-
-โปรเจกต์ Python สำหรับจำแนกข้อมูลคลื่นไฟฟ้าสมอง (Electroencephalography: EEG) เพื่อวิเคราะห์พฤติกรรมและสภาวะทางอารมณ์/ความเครียดด้วยโมเดล **Decision Tree** ครอบคลุมตั้งแต่การโหลดข้อมูล สำรวจข้อมูล (EDA) เตรียมข้อมูล เทรนโมเดลพื้นฐาน (Baseline) ปรับจูนพารามิเตอร์ด้วย `GridSearchCV` ทดสอบบนชุดทดสอบ และบันทึกผลเป็นไฟล์ `.csv` พร้อมกราฟ `.png`
-
-## ชุดข้อมูลและการตั้งค่าการทดลอง
-
-| รายการ | รายละเอียด |
-| :--- | :--- |
-| ชุดข้อมูลอ้างอิง | [quands/eeg-dataset](https://www.kaggle.com/datasets/quands/eeg-dataset) · [samnikolas/eeg-dataset](https://www.kaggle.com/datasets/samnikolas/eeg-dataset) · [freshersstaff/eeg-emotion-and-stress-recognition-dataset](https://www.kaggle.com/datasets/freshersstaff/eeg-emotion-and-stress-recognition-dataset) |
-| ชุดข้อมูลที่เลือกใช้ | `[ระบุไฟล์ใน data_/ เช่น eeg_dataset.csv]` |
-| ข้อมูลดิบ | `[จำนวนแถว / เซกเมนต์ / จำนวนคอลัมน์]` |
-| ค่าสูญหาย | `[จำนวน/สัดส่วนค่าว่าง และวิธีจัดการ เช่น drop/median impute]` |
-| การเตรียมข้อมูล | ตรวจคอลัมน์เป้าหมายอัตโนมัติ (หรือผ่าน `EEG_TARGET_COL`), แปลงฟีเจอร์/หมวดหมู่, `LabelEncoder` |
-| ฟีเจอร์ที่ใช้ | `[จำนวนฟีเจอร์หลังคัดเลือก]` |
-| การแบ่งข้อมูล | 80 / 20 แบบ Stratified (`random_state=42`) |
-| อัลกอริทึม | `DecisionTreeClassifier`, `random_state=42` |
-| โมเดลที่เทียบ | Baseline (ค่าเริ่มต้น) และ Tuned (`GridSearchCV`, 5-fold stratified CV) |
-| ตัวชี้วัด | Accuracy, Precision, Recall, F1-score (macro), Confusion Matrix |
-
-## โครงสร้างโปรเจกต์
-
-```text
-ML-03/
+ML-03-classificationการจำแนกอารมณ์และความเครียดจากคลื่นไฟฟ้าสมอง (EEG Emotion and Stress Classification) เป็นโปรเจกต์ภาษา Python ที่ใช้โมเดล Decision Tree เพื่อจำแนกข้อมูลคลื่นไฟฟ้าสมอง (EEG) ออกเป็นสภาวะทางอารมณ์ ความเครียด หรือพฤติกรรม ครอบคลุมตั้งแต่การโหลดข้อมูล การสร้างกราฟสำรวจข้อมูล (EDA) การเตรียมข้อมูล การฝึกโมเดล การปรับจูนพารามิเตอร์ และการทดสอบ ผลลัพธ์ทั้งหมดจะถูกบันทึกเป็นไฟล์ .csv และแสดงผลด้วยกราฟ .pngDataset and Experiment Setup (ชุดข้อมูลและการตั้งค่าการทดลอง)รายการ (Setting)รายละเอียด (Value)ชุดข้อมูล (Kaggle Links)EEG Dataset (quands) · EEG Dataset (samnikolas) · EEG Emotion and Stress Recognition Dataset (freshersstaff)ข้อมูลดิบ (Raw data)data_/eeg_dataset.csv ([จำนวนแถวและคอลัมน์จริง])ค่าสูญหาย (Missing values)[จำนวนแถว/ค่าที่หายไป] → ลบแถวที่ไม่มีคลาสเป้าหมาย และเติมค่ามัธยฐาน (median) สำหรับฟีเจอร์ตัวเลขการเตรียมข้อมูล (Preprocessing)ตรวจหาคอลัมน์เป้าหมายอัตโนมัติ (หรือกำหนดผ่าน EEG_TARGET_COL), แปลงตัวแปรหมวดหมู่ และใช้ LabelEncoder สำหรับป้ายกำกับคลาสฟีเจอร์ (Features)[จำนวนฟีเจอร์จริง] ฟีเจอร์เชิงตัวเลขและฟีเจอร์บริบทของข้อมูล EEGคลาสเป้าหมาย (Class label)[รายชื่อคลาสจริงจาก result_csv/03_meta.csv เช่น Low / Medium / High หรือ Negative / Neutral / Positive]ชุดฝึก / ชุดทดสอบ (Train / Test)80 / 20 แบบ Stratified, random_state=42 ([จำนวนแถว train / test])อัลกอริทึม (Algorithm)DecisionTreeClassifier, random_state=42โมเดลที่เปรียบเทียบ (Models)Baseline (พารามิเตอร์เริ่มต้น) และ Tuned (GridSearchCV)การปรับจูนพารามิเตอร์ (Tuning)GridSearchCV, 5-fold stratified CV, 256 ชุดพารามิเตอร์, scoring = accuracyตัวชี้วัด (Metrics)Accuracy, Precision, Recall, F1-score (macro), Confusion matrixProject Structure (โครงสร้างโปรเจกต์)ML-03/
 ├── run_proj.py           # รันครบทุกขั้นตอนตั้งแต่ต้นจนจบ
-├── load_data.py          # ขั้นตอนที่ 1: โหลดข้อมูลจาก data_/ -> result_csv/01_data_summary.csv
+├── load_data.py          # ขั้นตอนที่ 1: โหลดไฟล์จาก data_/ -> result_csv/01_data_summary.csv
 ├── plot_data.py          # ขั้นตอนที่ 2: กราฟ EDA -> result_plot/02_*.png
-├── preprocess.py         # ขั้นตอนที่ 3: ทำความสะอาด + แบ่ง train/test -> result_csv/train_data.csv, test_data.csv
-├── decision_tree.py      # ขั้นตอนที่ 4: เทรน Baseline Decision Tree -> model/dt_base.pkl, result_csv/04_*.csv
-├── fine_tune.py          # ขั้นตอนที่ 5: จูนพารามิเตอร์ GridSearchCV -> model/dt_best.pkl, result_csv/05_*.csv
-├── dt_test.py            # ขั้นตอนที่ 6: ทดสอบและเทียบโมเดล -> result_csv/06_*.csv, result_plot/06_*.png
-├── requirements.txt      # รายการไลบรารี Python
-├── .gitignore            # กันไฟล์ข้อมูลดิบ/แคชไม่ให้ขึ้น GitHub
+├── preprocess.py         # ขั้นตอนที่ 3: ทำความสะอาด + เข้ารหัส + แบ่งข้อมูล -> result_csv/train_data.csv, test_data.csv
+├── decision_tree.py      # ขั้นตอนที่ 4: เทรน Baseline Decision Tree -> result_csv/04_*.csv, model/dt_base.pkl
+├── fine_tune.py          # ขั้นตอนที่ 5: จูนพารามิเตอร์ด้วย GridSearchCV -> result_csv/05_*.csv, model/dt_best.pkl
+├── dt_test.py            # ขั้นตอนที่ 6: ทดสอบและเปรียบเทียบโมเดล -> result_csv/06_*.csv, result_plot/06_*.png
+├── requirements.txt      # แพ็กเกจ Python ที่ต้องใช้
+├── .gitignore            # กันไฟล์ข้อมูลดิบและแคชไม่ให้ขึ้น GitHub
 ├── README.md             # เอกสารสรุปโปรเจกต์
-├── data_/                # วางไฟล์ชุดข้อมูล EEG (ไม่นำขึ้น GitHub)
-├── result_csv/           # ไฟล์ผลลัพธ์ .csv
-├── result_plot/          # รูปกราฟ .png
+├── data_/                # ไฟล์ข้อมูลดิบ: eeg_dataset.csv (ไม่นำขึ้น GitHub)
+├── result_csv/           # ไฟล์ผลลัพธ์ .csv ทั้งหมด
+├── result_plot/          # ไฟล์รูปกราฟ .png ทั้งหมด
 └── model/                # โมเดลที่บันทึกไว้ (.pkl)
+แต่ละไฟล์สามารถรันแยกเดี่ยวได้ หากไฟล์ใดต้องใช้ผลลัพธ์จากขั้นตอนก่อนหน้า (เช่น ไฟล์ train/test หรือไฟล์โมเดล) ระบบจะสั่งรันขั้นตอนนั้นให้อัตโนมัติClassification Performance (ประสิทธิภาพการจำแนก)โมเดล (Model)AccuracyPrecisionRecallF1 (macro)ความลึก (Depth)จำนวนใบ (Leaves)Decision Tree (Baseline)[value][value][value][value][value][value]Decision Tree (Tuned)[value][value][value][value][value][value]คลาส (Tuned)PrecisionRecallF1[Class 0][value][value][value][Class 1][value][value][value][Class 2][value][value][value]สรุปผลเปรียบเทียบ: [สรุปผลเทียบ Baseline กับ Tuned จาก result_csv/06_compare_models.csv เช่น ความแม่นยำเพิ่มขึ้นกี่ % และขนาดต้นไม้ลดลงกี่เท่าเพื่อช่วยลด overfitting]Fine-Tuning Decision Tree Parameters (การปรับจูนพารามิเตอร์)พารามิเตอร์ค่าที่ทดสอบผลต่อประสิทธิภาพmax_depth4, 6, 8, 10, 12, 15, 20, None[สรุปผลความลึกจาก result_csv/05_depth_curve.csv]min_samples_leaf1, 5, 10, 20[สรุปผลต่อการลด overfitting]min_samples_split2, 10, 20, 50[สรุปผล]criteriongini, entropy[เปรียบเทียบค่า CV accuracy]พารามิเตอร์ที่ดีที่สุด (Best parameters): [คัดลอกจาก result_csv/05_best_params.csv เช่น criterion=..., max_depth=..., min_samples_leaf=..., min_samples_split=... (CV accuracy = ...)]ข้อสรุป (Conclusion): การจำกัดขนาดของต้นไม้ (max_depth) และจำนวนตัวอย่างขั้นต่ำต่อใบ (min_samples_leaf) เป็นส่วนสำคัญที่สุดในการปรับจูน เพื่อป้องกันปัญหา overfitting บนข้อมูล EEG และรักษาความสามารถในการจำแนกข้อมูลทดสอบที่ไม่เคยเห็นTech Stack (เครื่องมือที่ใช้)Installation on Windows (การติดตั้งและใช้งานบน Windows)รันคำสั่ง PowerShell ต่อไปนี้จากโฟลเดอร์หลักของโปรเจกต์1. ตั้งค่าสภาพแวดล้อม (Set Up)python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+2. ติดตั้งไลบรารี (Install).\.venv\Scripts\python.exe -m pip install -r requirements.txt
+3. ชุดข้อมูล (Dataset)ดาวน์โหลดชุดข้อมูล EEG จาก Kaggle ตามลิงก์ด้านล่าง แล้ววางไฟล์ CSV ไว้ในโฟลเดอร์ data_/:https://www.kaggle.com/datasets/quands/eeg-datasethttps://www.kaggle.com/datasets/samnikolas/eeg-datasethttps://www.kaggle.com/datasets/freshersstaff/eeg-emotion-and-stress-recognition-datasetdata_/eeg_dataset.csv
+ไฟล์ข้อมูลดิบไม่ได้ถูกอัปโหลดขึ้นบน GitHub นี้ (ถูกยกเว้นไว้ใน .gitignore)4. การรันโปรแกรม (Run)$env:EEG_TARGET_COL="label"
+.\.venv\Scripts\python.exe run_proj.py
+หรือรันแยกทีละขั้นตอน เช่น:.\.venv\Scripts\python.exe fine_tune.py
+.\.venv\Scripts\python.exe dt_test.py
+Summary (สรุปผล)โมเดล Decision Tree สามารถจำแนกข้อมูลคลื่นไฟฟ้าสมอง (EEG) ออกเป็นสภาวะทางอารมณ์ ความเครียด หรือพฤติกรรมได้ด้วยความแม่นยำ [value]% หลังการปรับจูนพารามิเตอร์ [สรุปคลาสที่จำแนกง่ายและยากที่สุด, ฟีเจอร์ที่สำคัญที่สุด, ข้อจำกัด เช่น สัญญาณรบกวนหรือความแปรปรวนระหว่างบุคคล และแนวทางการพัฒนาต่อยอด เช่น Random Forest หรือ Deep Learning]References (เอกสารอ้างอิง)[1] Kaggle Dataset: EEG Dataset (quands)[2] Kaggle Dataset: EEG Dataset (samnikolas)[3] Kaggle Dataset: EEG Emotion and Stress Recognition Dataset (freshersstaff)⭐ Research • Teaching • Innovation
