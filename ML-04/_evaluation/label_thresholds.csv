@@ -1,0 +1,8 @@
+experiment,boundary,threshold
+time_binary_median,1,26.0
+time_three_quantiles,1,21.0
+time_three_quantiles,2,29.0
+time_fixed_cuts,1,20.0
+time_fixed_cuts,2,35.0
+distance_three_quantiles,1,6.20953271391644
+distance_three_quantiles,2,12.209798594600825
